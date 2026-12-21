@@ -14,24 +14,19 @@ test.describe.serial('Buggy cars - Registration', () => {
     }
     const context = await browser.newContext();
     page = await context.newPage();
-    await page.waitForTimeout(1000)
-   
   });
 
   test('REG_000 - Check Title is Present Or not.', async () => {
     await page.goto('https://buggy.justtestit.org/');
-    await page.waitForTimeout(3000)
     await expect(page).toHaveTitle('Buggy Cars Rating');
-    await page.waitForTimeout(4000)
     await page.getByRole('link',{name:'Register'}).click()
-    await page.waitForTimeout(2000)
-    await page.screenshot({ path: path.join(screenshotDir, 'REG_000.png') });
+    await expect(page).toHaveURL(/\/register\/?$/)
     await expect(page.locator("#username")).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, 'REG_000.png') });
   });
 
   test('REG_001 - Verify error Message when Input is Empty',async()=>{
     // await page.goto('https://buggy.justtestit.org/register')
-    await page.waitForTimeout(1000)
     await expect(page.locator('#username')).toBeVisible();
     await page.locator('#username').fill('    ')
     await page.screenshot({path:path.join(screenshotDir, 'REG_001.png')});
@@ -145,45 +140,35 @@ test.describe.serial('Buggy cars - Registration', () => {
 
   test('REG_017 - Small Character + Numbers length Greater than 50',async()=>{
     await page.reload()
-    await page.waitForTimeout(4000)
     await expect(page.locator('#username')).toBeVisible();
-    await page.waitForTimeout(4000)
     await page.locator('#username').fill('jfirnfijfir873987978jfhvijvhnfih398ue983787398eehih99u398ubfgfy487r478ry4urh4uyr7y4r4rug48yr478yr')
     await page.screenshot({path:path.join(screenshotDir,'REG_017.png')})
   });
 
   test('REG_018 - Small + Capital Character + Numbers length less than 50',async()=>{
     await page.reload()
-    await page.waitForTimeout(4000)
     await expect(page.locator('#username')).toBeVisible();
-    await page.waitForTimeout(4000)
     await page.locator('#username').fill('jfiruihfurfhKJFNRIFRI8974934934890')
     await page.screenshot({path:path.join(screenshotDir,'REG_018.png')})
   });
 
   test('REG_019 - Small + Capital Character + Numbers + Empty spaces length 49',async()=>{
     await page.reload()
-    await page.waitForTimeout(4000)
     await expect(page.locator('#username')).toBeVisible();
-    await page.waitForTimeout(4000)
     await page.locator('#username').fill('jfiruihfurfhKJFNRIFRI8974934934890             JIRFNIRF      ejijeiujdie')
     await page.screenshot({path:path.join(screenshotDir,'REG_019.png')})
   });
 
   test('REG_020 - Accepts the Special Characters or Not',async()=>{
     await page.reload()
-    await page.waitForTimeout(4000)
     await expect(page.locator('#username')).toBeVisible();
-    await page.waitForTimeout(4000)
     await page.locator('#username').fill('#$%^&')
     await page.screenshot({path:path.join(screenshotDir,'REG_020.png')})
   });
 
   test('REG_021 - Special Character length Greater than 20 and less than 50',async()=>{
     await page.reload()
-    await page.waitForTimeout(4000)
     await expect(page.locator('#username')).toBeVisible();
-    await page.waitForTimeout(4000)
     await page.locator('#username').fill('#$%^&$^&&&^^$$#@$#!$$&*((^&&$^&^^$')
     await page.screenshot({path:path.join(screenshotDir,'REG_021.png')})
   });
