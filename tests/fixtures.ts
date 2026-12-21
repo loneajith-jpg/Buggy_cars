@@ -1,7 +1,6 @@
-import { test as base, expect, request } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { BuggyApi, ApiUser, newApiUser } from './api/BuggyApi';
 import { RegistrationPage } from './pages/RegistrationPage';
-import { API_URL } from './support/site';
 
 type Fixtures = {
   registrationPage: RegistrationPage;
@@ -16,10 +15,9 @@ export const test = base.extend<Fixtures>({
     await use(registrationPage);
   },
 
-  api: async ({}, use) => {
-    const context = await request.newContext({ baseURL: API_URL });
-    await use(new BuggyApi(context));
-    await context.dispose();
+  // context.request keeps the browser's identity, so the API gateway does not reject it
+  api: async ({ context }, use) => {
+    await use(new BuggyApi(context.request));
   },
 
   registeredUser: async ({ api }, use) => {
