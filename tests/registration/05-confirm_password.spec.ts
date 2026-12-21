@@ -1,85 +1,31 @@
-import { test, expect , Page } from '@playwright/test';
-import path from 'path';
-import fs from 'fs';
+import { expect, test } from '../fixtures';
+import { RegistrationStep, runSteps } from '../support/steps';
 
-test.describe.serial('Buggy cars - Confirm Password', () => {
-  let page : Page
-  const screenshotDir = path.join(__dirname, 'screenshots');
+type RegistrationCase = {
+  id: string;
+  title: string;
+  steps: RegistrationStep[];
+};
 
-  test.beforeAll(async ({ browser }) => {
-    if (!fs.existsSync(screenshotDir)) {
-      fs.mkdirSync(screenshotDir, { recursive: true });
-    }
-    const context = await browser.newContext();
-    page = await context.newPage();
-    await page.goto('https://buggy.justtestit.org/register');
-  });
+// One row per scenario: the id, the scenario text, and the steps that drive the form.
+const cases: RegistrationCase[] = [
+  { id: 'REG_CP_001', title: 'Checking the Confirm Password Functionality by the Input in password', steps: [{ fill: 'password', with: 'aswe' }, { fill: 'confirmPassword', with: 'ertp' }] },
+  { id: 'REG_CP_002', title: 'Blank spaces on password and characters on confirm password', steps: [{ fill: 'password', with: '  ' }, { fill: 'confirmPassword', with: 'ertp' }] },
+  { id: 'REG_CP_003', title: 'Checking the Functionality of the Cancel button', steps: [{ fill: 'confirmPassword', with: 'ertp' }, { click: 'cancel' }] },
+  { id: 'REG_CP_004', title: 'Checking the Functionality of the Cancel button', steps: [{ click: 'register-link' }, { fill: 'login', with: 'smart' }] },
+  { id: 'REG_CP_005', title: 'Input for First_name', steps: [{ fill: 'firstName', with: 'kumar' }] },
+  { id: 'REG_CP_006', title: 'Input for Last_name', steps: [{ fill: 'lastName', with: 'b' }] },
+  { id: 'REG_CP_007', title: 'Input for Password', steps: [{ fill: 'password', with: 'Kumar@123' }] },
+  { id: 'REG_CP_008', title: 'Input for Confirm_Password', steps: [{ fill: 'confirmPassword', with: 'Kumar@123' }] },
+  { id: 'REG_CP_009', title: 'Click on Cancel and Register Button', steps: [{ click: 'cancel' }, { click: 'register-link' }] },
+];
 
-  test('REG_CP_001 - Checking the Confirm Password Functionality by the Input in password',async()=>{
-    await page.reload();
-    await page.locator('#password').fill('aswe')   
-    await expect(page.locator('#confirmPassword')).toBeVisible()
-    await page.locator('#confirmPassword').fill('ertp')                                           
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0159.png')})
-  });
+test.describe('Buggy cars - Registration: Confirm password', () => {
 
-  test('REG_CP_002 - Blank spaces on password and characters on confirm password',async()=>{
-    await page.reload();
-    await page.locator('#password').fill('  ')   
-    await expect(page.locator('#confirmPassword')).toBeVisible()
-    await page.locator('#confirmPassword').fill('ertp')                                           
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0160.png')})
-  });
-
-  test('REG_CP_003 - Checking the Functionality of the Cancel button',async()=>{
-    await page.reload();
-    await expect(page.locator('#confirmPassword')).toBeVisible()
-    await page.locator('#confirmPassword').fill('ertp')  
-    await page.getByRole('button',{name:'Cancel'}).click()                                       
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0161.png')})
-  });
-
-  test('REG_CP_004 - Checking the Functionality of the Cancel button',async()=>{
-    await page.reload();
-    await expect(page.getByRole('link', { name: 'Register' })).toBeVisible();
-    await page.getByRole('link',{name:'Register'}).click()
-    await expect(page.locator('#username')).toBeVisible()
-    await page.locator('#username').fill('smart')                    
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0162.png')})
-  });
-
-  test('REG_CP_005 - Input for First_name',async()=>{
-    await expect(page.locator('#firstName')).toBeVisible()
-    await page.locator('#firstName').fill('kumar')      
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0163.png')})
-  });
-
-  test('REG_CP_006 - Input for Last_name',async()=>{
-    await expect(page.locator('#lastName')).toBeVisible()
-    await page.locator('#lastName').fill('b')
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0164.png')})
-  });
-
-  test('REG_CP_007 - Input for Password',async()=>{
-    await expect(page.locator('#password')).toBeVisible()
-    await page.locator('#password').fill('Kumar@123')
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0165.png')})
-  });
-
-  test('REG_CP_008 - Input for Confirm_Password',async()=>{
-    await expect(page.locator('#confirmPassword')).toBeVisible()
-    await page.locator('#confirmPassword').fill('Kumar@123')
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0166.png')})
-  });
-
-  
-  test('REG_CP_009 - Click on Cancel and Register Button',async()=>{
-    await page.getByRole('button',{name:'Cancel'}).click()
-    await page.getByRole('link',{name:'Register'}).click()
-    await page.screenshot({path:path.join(screenshotDir,'REG_CP_0167.png')})
-  });
-
-  test.afterAll(async () => {
-    if (page) await page.close();
-  });
+  for (const testCase of cases) {
+    test(`${testCase.id} - ${testCase.title}`, async ({ registrationPage }) => {
+      await runSteps(registrationPage, testCase.steps);
+      await registrationPage.screenshot(testCase.id);
+    });
+  }
 });
