@@ -285,3 +285,75 @@ Screenshot_file='BUG_006.png'
 
 
 
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-007
+ Title: Whitespace-only Login is accepted as a valid username
+
+Description:
+The Login field is required, but a value made only of spaces is treated as valid input. When the other fields are filled with valid data the Register button becomes enabled, so a login that looks blank can be submitted.
+
+Steps to Reproduce:
+
+Navigate to https://buggy.justtestit.org/register
+
+Enter only spaces in the Login field (for example four spaces) and press Tab.
+
+Fill First Name, Last Name, Password and Confirm Password with valid values.
+
+Observe the Login field and the Register button.
+
+Expected Result:
+A whitespace-only Login should be treated as empty: the "Login is required" message should be shown and the Register button should stay disabled.
+
+Actual Result:
+No error message is shown. The Login field is marked valid (ng-valid) and the Register button becomes enabled.
+
+Severity: Medium
+ Priority: Medium
+ Category: Validation / Data integrity
+ Environment: Chromium 140.0 (Playwright, headless), Linux
+Screenshot: Login field containing only spaces, no error message, Register button enabled.
+Suggested Fix/Workaround:
+Trim the value before running the required validator, or add a validator that rejects values with no visible characters.
+
+Covered by REG_001, REG_002 and REG_003 in tests/registration/01-username.spec.ts (marked test.fail).
+
+Screenshot_file='BUG_007.png'
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-008
+ Title: Login field accepts a single character (no minimum length)
+
+Description:
+The test plan for REG_004 expects a minimum length warning when the Login is shorter than 2 characters. The site has no minimum length rule, so a one-character login such as "d" is accepted.
+
+Steps to Reproduce:
+
+Navigate to https://buggy.justtestit.org/register
+
+Enter a single character (for example "d") in the Login field and press Tab.
+
+Fill First Name, Last Name, Password and Confirm Password with valid values.
+
+Observe the Login field and the Register button.
+
+Expected Result:
+A warning about the minimum length should be shown. The test plan quotes "Input should be 50 character long"; its own scenario says "length less than 2", so the plan's number is inconsistent and the intended message is a minimum length warning.
+
+Actual Result:
+No warning is shown. The Login field is marked valid (ng-valid) and the Register button becomes enabled.
+
+Severity: Medium
+ Priority: Medium
+ Category: Validation
+ Environment: Chromium 140.0 (Playwright, headless), Linux
+Screenshot: Login field containing the single character "d", no warning, Register button enabled.
+Suggested Fix/Workaround:
+Add a minimum length validator (2 characters) to the Login field and show the corresponding message.
+
+Covered by REG_004 in tests/registration/01-username.spec.ts (marked test.fail).
+
+Screenshot_file='BUG_008.png'
