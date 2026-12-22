@@ -15,6 +15,14 @@ export type NewRegistration = {
 
 const screenshotDir = path.join(__dirname, '..', 'registration', 'screenshots');
 
+const FIELD_IDS: Record<RegistrationField, string> = {
+  login: 'username',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  password: 'password',
+  confirmPassword: 'confirmPassword',
+};
+
 export class RegistrationPage {
   readonly page: Page;
   readonly loginInput: Locator;
@@ -79,13 +87,16 @@ export class RegistrationPage {
     await this.page.screenshot({ path: path.join(screenshotDir, `${name}.png`) });
   }
 
+  // The form renders its validation messages as siblings of the input.
+  validationMessages(field: RegistrationField): Locator {
+    return this.page.locator(`#${FIELD_IDS[field]} ~ .alert-danger`);
+  }
+
+  async blur(field: RegistrationField) {
+    await this.locatorFor(field).blur();
+  }
+
   private locatorFor(field: RegistrationField): Locator {
-    switch (field) {
-      case 'login': return this.loginInput;
-      case 'firstName': return this.firstNameInput;
-      case 'lastName': return this.lastNameInput;
-      case 'password': return this.passwordInput;
-      case 'confirmPassword': return this.confirmPasswordInput;
-    }
+    return this.page.locator(`#${FIELD_IDS[field]}`);
   }
 }
