@@ -34,3 +34,6 @@ This is my practice fork. The task list is in docs/ROADMAP.md.
 - Treat hard-coded tokens or credentials as P1.
 - Treat tests with no assertion, or tests that can never fail, as P1.
 - Flag usernames or test data that can collide when tests run in parallel.
+
+- Known site bugs: assert the CORRECT behaviour and mark with test.fail(true, 'BUG-0xx: ...'). Never encode a bug as expected behaviour.
+- Use a short timeout (2s) on assertions for known-bug rows.
