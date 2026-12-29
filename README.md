@@ -124,8 +124,8 @@ test('REG_FN_004 - Small Character less than 2', async ({ registrationPage }) =>
 ```
 
 **Page objects.** Locators and actions live in `tests/pages/`. `RegistrationPage` covers the
-registration form (`goto`, `openFromHome`, `fill`, `click`, `register`, `screenshot`);
-`AccountPage` covers signing in and opening the profile.
+registration form (`goto`, `openFromHome`, `fill`, `click`, `register`, `validationMessages`,
+`blur`, `screenshot`); `AccountPage` covers signing in and opening the profile.
 
 **Data-driven cases.** Each spec keeps one row per scenario instead of one copy-pasted test:
 
@@ -139,16 +139,16 @@ const cases: RegistrationCase[] = [
 **Web-first assertions, no fixed sleeps.** Assertions such as `expect(locator).toBeVisible()`
 retry automatically. There is no `waitForTimeout` anywhere in the suite.
 
-**Known-bug convention (being rolled out with the assertion work).** When the site does not
-behave as the test plan requires, the test asserts the *correct* behaviour and is marked as an
-expected failure, so the suite stays green today and turns red the moment the bug is fixed:
+**Known-bug convention.** When the site does not behave as the test plan requires, the test
+asserts the *correct* behaviour and is marked as an expected failure, so the suite stays green
+today and turns red the moment the bug is fixed:
 
 ```ts
 test.fail(true, 'BUG-007: whitespace-only login accepted');
 ```
 
-On `main` the registration specs fill each case and capture a screenshot; the per-field
-assertion branches add the error-message and Register-button checks one field at a time.
+The login field is converted (`BUG-007`, `BUG-008`); the remaining fields are being converted
+one branch at a time. Every case still captures a screenshot.
 
 **Screenshots.** Each registration case captures a screenshot to
 `tests/registration/screenshots/<case-id>.png`. That folder is git-ignored; `tests/screenshots/`
@@ -177,14 +177,14 @@ Two practical notes:
   `request.newContext()` is rejected with **403** by the CloudFront front door, even though
   `curl` succeeds.
 - The tests never depend on a pre-existing account: each run registers a throwaway user with a
-  unique name and fetches a token at runtime.
+  generated name (timestamp plus a random suffix) and fetches a token at runtime.
 
 The `API_testing/` folder contains a [Bruno](https://www.usebruno.com) collection for exploring
 the same endpoints manually.
 
 ## Bugs found
 
-`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 onwards),
+`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 to BUG-008),
 each with steps to reproduce, expected versus actual result, severity, priority and a
 screenshot in `BUGS/Bug_Screenshots/`. The reports cover usability and consistency issues,
 session handling, and missing validation on the registration form.
@@ -226,7 +226,10 @@ In short:
   and cast real votes; keep runs small and use unique usernames.
 - Tests depend on the live site being reachable. There is no mocked backend, so results can be
   affected by site outages or changes.
-- No secrets are stored in the repository; tokens are requested at runtime.
+- The tests store no credentials: each run registers a throwaway user and requests a fresh
+  token at runtime. `API_testing/collection.bru` still carries an old bearer token left over
+  from manual exploration; it is expired, the tests never use it, and it should not be reused
+  or copied.
 
 ## License
 
