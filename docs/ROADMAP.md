@@ -11,7 +11,7 @@ Work in my fork only. One task per branch. Tick an item only after tests pass.
 
 ## Next tasks
 
-- [ ] 1. Better assertions (one field per branch)
+- [x] 1. Better assertions (one field per branch)
   - Branches: `feat/assert-username`, `feat/assert-first-name`, `feat/assert-last-name`, `feat/assert-password`, `feat/assert-confirm-password`
   - Done when: each case checks the real error message or button state, and a deliberately wrong expectation makes the test fail.
 
