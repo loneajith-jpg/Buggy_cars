@@ -76,11 +76,11 @@ test.describe('Buggy cars - Registration: First name', () => {
       const assertTimeout = isKnownBug ? { timeout: 2000 } : undefined;
 
       if (testCase.expected === 'required') {
-        test.fail(true, 'Known site bug: whitespace-only First Name is accepted');
+        test.fail(true, 'BUG-009: whitespace-only First Name is accepted');
       } else if (testCase.expected === 'too-short') {
-        test.fail(true, 'Known site bug: First Name accepts a single character (no minimum length)');
+        test.fail(true, 'BUG-010: First Name accepts a single character (no minimum length)');
       } else if (testCase.expected === 'too-long') {
-        test.fail(true, 'Known site bug: First Name has no max-length validation (> 50 chars accepted)');
+        test.fail(true, 'BUG-011: First Name has no max-length validation (> 50 chars accepted)');
       }
 
       await runSteps(registrationPage, testCase.steps);

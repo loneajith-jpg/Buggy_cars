@@ -357,3 +357,262 @@ Add a minimum length validator (2 characters) to the Login field and show the co
 Covered by REG_004 in tests/registration/01-username.spec.ts (marked test.fail).
 
 Screenshot_file='BUG_008.png'
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-009
+Title: Whitespace-only First Name is accepted as valid input
+
+Description:
+The First Name field is required, but a value made only of spaces is treated as valid input. When the other fields are filled with valid data, no error is shown and the Register button becomes enabled.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter only spaces in the First Name field (for example three spaces) and press Tab.
+3. Fill Login, Last Name, Password, and Confirm Password with valid values.
+4. Observe the First Name field and the Register button.
+
+Expected Result:
+A whitespace-only First Name should be treated as empty: "First Name is required" should be shown and the Register button should stay disabled.
+
+Actual Result:
+No error message is shown and the Register button becomes enabled.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Data integrity
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Trim the value before running the required validator, or add a validator that rejects whitespace-only values.
+
+Covered by REG_FN_001, REG_FN_002, and REG_FN_003 in tests/registration/02-first_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-010
+Title: First Name field accepts a single character (no minimum length)
+
+Description:
+The First Name field has no minimum length validation, so a single character such as "g" is accepted.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter a single character (for example "g") in the First Name field and press Tab.
+3. Fill Login, Last Name, Password, and Confirm Password with valid values.
+4. Observe the First Name field and the Register button.
+
+Expected Result:
+A minimum length warning should be shown for First Name shorter than 2 characters and the Register button should stay disabled.
+
+Actual Result:
+No warning is shown and the Register button becomes enabled.
+
+Severity: Low
+Priority: Low
+Category: Validation
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Add a minimum length validator (2 characters) to the First Name field and display the corresponding message.
+
+Covered by REG_FN_004 in tests/registration/02-first_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-011
+Title: First Name field has no maximum length validation (> 50 characters accepted)
+
+Description:
+The First Name field does not enforce a maximum length of 50 characters, unlike the Login field.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter more than 50 characters in the First Name field and press Tab.
+3. Fill Login, Last Name, Password, and Confirm Password with valid values.
+4. Observe the First Name field and the Register button.
+
+Expected Result:
+A maximum length warning should be shown (over 50 characters) and the Register button should stay disabled.
+
+Actual Result:
+No warning is shown and the Register button becomes enabled.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Data integrity
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Add a maxlength validator (50 characters) to the First Name field and display a matching error message.
+
+Covered by REG_FN_006, REG_FN_008, REG_FN_010, REG_FN_015, REG_FN_017, REG_FN_019, REG_FN_022, REG_FN_023, REG_FN_024, REG_FN_026, REG_FN_028, REG_FN_030, REG_FN_033, REG_FN_037, and REG_FN_039 in tests/registration/02-first_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-012
+Title: Whitespace-only Last Name is accepted as valid input
+
+Description:
+The Last Name field is required, but a value made only of spaces is treated as valid input. When the other fields are filled with valid data, no error is shown and the Register button becomes enabled.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter only spaces in the Last Name field (for example three spaces) and press Tab.
+3. Fill Login, First Name, Password, and Confirm Password with valid values.
+4. Observe the Last Name field and the Register button.
+
+Expected Result:
+A whitespace-only Last Name should be treated as empty: "Last Name is required" should be shown and the Register button should stay disabled.
+
+Actual Result:
+No error message is shown and the Register button becomes enabled.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Data integrity
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Trim the value before running the required validator, or add a validator that rejects whitespace-only values.
+
+Covered by REG_LN_001, REG_LN_002, and REG_LN_003 in tests/registration/03-last_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-013
+Title: Last Name required alert displays "First Name is required"
+
+Description:
+The validation alert element rendered under the #lastName input contains the wrong label text ("First Name is required") instead of "Last Name is required".
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Inspect the DOM alert under #lastName (or make Last Name invalid after interacting with it).
+
+Expected Result:
+The alert message for #lastName should read "Last Name is required".
+
+Actual Result:
+The alert message reads "First Name is required".
+
+Severity: Low
+Priority: Medium
+Category: UI/UX / Copy
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Update the Last Name validation alert copy from "First Name is required" to "Last Name is required".
+
+Covered by REG_LN_001, REG_LN_002, and REG_LN_003 in tests/registration/03-last_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-014
+Title: Last Name field accepts a single character (no minimum length)
+
+Description:
+The Last Name field has no minimum length validation, so a single character such as "g" is accepted.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter a single character (for example "g") in the Last Name field and press Tab.
+3. Fill Login, First Name, Password, and Confirm Password with valid values.
+4. Observe the Last Name field and the Register button.
+
+Expected Result:
+A minimum length warning should be shown for Last Name shorter than 2 characters and the Register button should stay disabled.
+
+Actual Result:
+No warning is shown and the Register button becomes enabled.
+
+Severity: Low
+Priority: Low
+Category: Validation
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Add a minimum length validator (2 characters) to the Last Name field and display the corresponding message.
+
+Covered by REG_LN_004 in tests/registration/03-last_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-015
+Title: Last Name field has no maximum length validation (> 50 characters accepted)
+
+Description:
+The Last Name field does not enforce a maximum length of 50 characters, unlike the Login field.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter more than 50 characters in the Last Name field and press Tab.
+3. Fill Login, First Name, Password, and Confirm Password with valid values.
+4. Observe the Last Name field and the Register button.
+
+Expected Result:
+A maximum length warning should be shown (over 50 characters) and the Register button should stay disabled.
+
+Actual Result:
+No warning is shown and the Register button becomes enabled.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Data integrity
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Add a maxlength validator (50 characters) to the Last Name field and display a matching error message.
+
+Covered by REG_LN_006, REG_LN_008, REG_LN_010, REG_LN_015, REG_LN_017, REG_LN_019, REG_LN_022, REG_LN_023, REG_LN_024, REG_LN_026, REG_LN_028, REG_LN_029, REG_LN_030, REG_LN_033, REG_LN_037, and REG_LN_039 in tests/registration/03-last_name.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-016
+Title: Whitespace-only Password is accepted by the registration form
+
+Description:
+The Password field is required, but a value made only of spaces is treated as valid by the client-side form. When Confirm Password matches and the other fields are valid, no error is shown and the Register button becomes enabled.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter only spaces in both Password and Confirm Password and press Tab.
+3. Fill Login, First Name, and Last Name with valid values.
+4. Observe the Password field and the Register button.
+
+Expected Result:
+A whitespace-only Password should be treated as empty: "Password is required" should be shown and the Register button should stay disabled.
+
+Actual Result:
+No error message is shown and the Register button becomes enabled.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Security
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Reject whitespace-only passwords in client-side validation before enabling Register.
+
+Covered by REG_P_001, REG_P_002, and REG_P_003 in tests/registration/04-password.spec.ts (marked test.fail).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bug ID: BUG-017
+Title: Registration form has no client-side password strength validation
+
+Description:
+The registration form enables the Register button for weak passwords (for example lowercase-only, digits-only, special-only, emojis-only, or trimmed length < 8) whenever Confirm Password matches.
+
+Steps to Reproduce:
+1. Navigate to https://buggy.justtestit.org/register
+2. Enter a weak password (for example "jetyuikjhf" or "asW@#3  ") in both Password and Confirm Password.
+3. Fill Login, First Name, and Last Name with valid values.
+4. Observe the Password field and the Register button.
+
+Expected Result:
+The form should enforce password strength rules (length >= 8 and uppercase, lowercase, number, and special character) and keep the Register button disabled for weak passwords.
+
+Actual Result:
+The form only checks required and matching Confirm Password, enabling the Register button for weak passwords.
+
+Severity: Medium
+Priority: Medium
+Category: Validation / Security
+Environment: Chromium 140.0 (Playwright, headless), Linux
+Suggested Fix/Workaround:
+Add client-side password policy validators matching the backend rules and display clear guidance on the Password field.
+
+Covered by the weak-password rows in tests/registration/04-password.spec.ts (marked test.fail).

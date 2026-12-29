@@ -73,9 +73,9 @@ test.describe('Buggy cars - Registration: Password', () => {
       const assertTimeout = isKnownBug ? { timeout: 2000 } : undefined;
 
       if (testCase.expected === 'required') {
-        test.fail(true, 'Known site bug: whitespace-only Password is accepted by the form');
+        test.fail(true, 'BUG-016: whitespace-only Password is accepted by the form');
       } else if (testCase.expected === 'weak') {
-        test.fail(true, 'Known site bug: no client-side password strength validation on the form');
+        test.fail(true, 'BUG-017: no client-side password strength validation on the form');
       }
 
       const passwordStep = testCase.steps.find((s): s is { fill: 'password'; with: string } => 'fill' in s && s.fill === 'password');
@@ -88,7 +88,7 @@ test.describe('Buggy cars - Registration: Password', () => {
       if (testCase.expected === 'required') {
         await expect(required).toBeVisible(assertTimeout);
       } else {
-        await expect(required).toBeHidden();
+        await expect(required).toBeHidden(assertTimeout);
       }
 
       for (const [field, value] of Object.entries(VALID_REMAINDER)) {
