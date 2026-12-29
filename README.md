@@ -221,14 +221,14 @@ In short:
 
 ## How this repository is maintained
 
-- Work happens on short-lived branches from `main`, one task per branch; changes are proposed
-  as pull requests and never pushed straight to `main`.
-- An AI agent (OpenHands) drafts the change and opens the pull request.
-- Every pull request is reviewed by Codex before the maintainer merges it.
-- After a merge the Chromium suite is re-run, and the affected flows are also confirmed
-  manually.
-- Defects found along the way are recorded in `BUGS/bug_report.md`, and cases that pin a known
-  bug are marked with `test.fail(...)` so they turn red once the site is fixed.
+Work is taken from [`docs/ROADMAP.md`](docs/ROADMAP.md), one item per branch. An AI agent
+(OpenHands) drafts the change and opens a pull request, Codex reviews it, and the maintainer
+merges once the review is clean. After each merge the Chromium suite is re-run and the affected
+flows are repeated by hand. Defects are recorded in `BUGS/bug_report.md`, and a case that pins a
+known bug is marked with `test.fail(...)` so it turns red once the site is fixed.
+
+The full loop, and the tools used at each step, are described in
+[`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ## Notes and limitations
 
