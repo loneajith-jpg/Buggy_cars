@@ -80,6 +80,9 @@ test.describe('Buggy cars - Registration: Login field', () => {
 
   for (const testCase of cases) {
     test(`${testCase.id} - ${testCase.title}`, async ({ registrationPage }) => {
+      const isKnownBug = testCase.expected === 'required' || testCase.expected === 'too-short';
+      const assertTimeout = isKnownBug ? { timeout: 2000 } : undefined;
+
       if (testCase.expected === 'required') {
         // BUG-007: whitespace-only login accepted
         test.fail(true, 'BUG-007: whitespace-only login accepted');
@@ -99,9 +102,9 @@ test.describe('Buggy cars - Registration: Login field', () => {
       if (testCase.expected === 'too-long') {
         await expect(tooLong).toBeVisible();
       } else if (testCase.expected === 'required') {
-        await expect(required).toBeVisible();
+        await expect(required).toBeVisible(assertTimeout);
       } else if (testCase.expected === 'too-short') {
-        await expect(messages.filter({ hasText: MIN_LENGTH })).toBeVisible();
+        await expect(messages.filter({ hasText: MIN_LENGTH })).toBeVisible(assertTimeout);
       } else {
         await expect(tooLong).toBeHidden();
         await expect(required).toBeHidden();
@@ -114,7 +117,7 @@ test.describe('Buggy cars - Registration: Login field', () => {
       if (testCase.expected === 'accepted') {
         await expect(registrationPage.registerButton).toBeEnabled();
       } else {
-        await expect(registrationPage.registerButton).toBeDisabled();
+        await expect(registrationPage.registerButton).toBeDisabled(assertTimeout);
       }
 
       await registrationPage.screenshot(testCase.id);
