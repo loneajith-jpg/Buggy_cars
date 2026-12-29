@@ -147,8 +147,9 @@ today and turns red the moment the bug is fixed:
 test.fail(true, 'BUG-007: whitespace-only login accepted');
 ```
 
-The login field is converted (`BUG-007`, `BUG-008`); the remaining fields are being converted
-one branch at a time. Every case still captures a screenshot.
+All five registration fields are converted: each case asserts the validation message (or its
+absence) and the Register button state, and known bugs are pinned with `test.fail(...)`. Every
+case still captures a screenshot.
 
 **Screenshots.** Each registration case captures a screenshot to
 `tests/registration/screenshots/<case-id>.png`. That folder is git-ignored; `tests/screenshots/`
@@ -184,7 +185,7 @@ the same endpoints manually.
 
 ## Bugs found
 
-`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 to BUG-008),
+`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 to BUG-017),
 each with steps to reproduce, expected versus actual result, severity, priority and a
 screenshot in `BUGS/Bug_Screenshots/`. The reports cover usability and consistency issues,
 session handling, and missing validation on the registration form.
@@ -203,10 +204,8 @@ attached.
 
 ## Roadmap
 
-Planned work is tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md). Current focus: giving every
-registration case a real assertion (one field per branch) so that a case checks the actual
-error message or button state instead of only capturing a screenshot. Linting, reporting and
-CI work are queued behind it.
+Planned work is tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md). The registration assertions are
+done, one field per branch. Next up: linting and formatting, then reporting and CI on the fork.
 
 ## Working in this repository
 
@@ -219,6 +218,17 @@ In short:
 - tests must be independent and must be able to fail
 - verify expected results against the real behaviour of the site, not assumptions
 - run `npx playwright test --project=chromium` before pushing
+
+## How this repository is maintained
+
+- Work happens on short-lived branches from `main`, one task per branch; changes are proposed
+  as pull requests and never pushed straight to `main`.
+- An AI agent (OpenHands) drafts the change and opens the pull request.
+- Every pull request is reviewed by Codex before the maintainer merges it.
+- After a merge the Chromium suite is re-run, and the affected flows are also confirmed
+  manually.
+- Defects found along the way are recorded in `BUGS/bug_report.md`, and cases that pin a known
+  bug are marked with `test.fail(...)` so they turn red once the site is fixed.
 
 ## Notes and limitations
 
