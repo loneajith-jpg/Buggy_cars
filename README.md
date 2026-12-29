@@ -213,7 +213,7 @@ done, one field per branch. Next up: linting and formatting, then reporting and 
 In short:
 
 - branch from `main`, one task per branch, keep diffs small
-- push the branch; pull requests are not opened
+- push the branch and open a pull request; the maintainer merges after review
 - no `waitForTimeout`; use web-first assertions and auto-waiting
 - tests must be independent and must be able to fail
 - verify expected results against the real behaviour of the site, not assumptions
