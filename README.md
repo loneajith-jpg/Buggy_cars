@@ -147,9 +147,12 @@ today and turns red the moment the bug is fixed:
 test.fail(true, 'BUG-007: whitespace-only login accepted');
 ```
 
-All five registration fields are converted: each case asserts the validation message (or its
-absence) and the Register button state, and known bugs are pinned with `test.fail(...)`. Every
-case still captures a screenshot.
+All five registration fields are converted, so cases assert real behaviour instead of only
+capturing a screenshot. The username, first name, last name and password cases check the
+validation message (or its absence) and the Register button state. The confirm-password cases
+check the mismatch message, that a partly filled form keeps its values, the button state and the
+Cancel navigation. Known bugs are pinned with `test.fail(...)`, and every case still captures a
+screenshot.
 
 **Screenshots.** Each registration case captures a screenshot to
 `tests/registration/screenshots/<case-id>.png`. That folder is git-ignored; `tests/screenshots/`
