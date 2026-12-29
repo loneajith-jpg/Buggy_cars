@@ -5,7 +5,8 @@ This is my practice fork. The task list is in docs/ROADMAP.md.
 
 ## Git
 - Work on a new branch from main. Never commit directly to main.
-- Push the branch to origin. Never open a pull request.
+- Push the branch to origin and open a pull request. Do not merge it yourself; the maintainer
+  merges after review.
 - Never touch the upstream repo (Ajith177/Buggy_cars). Work in my fork only.
 - One task per branch. Keep diffs small.
 - Branch names follow docs/ROADMAP.md (for example feat/assert-username, chore/lint-format).

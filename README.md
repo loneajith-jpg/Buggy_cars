@@ -147,8 +147,12 @@ today and turns red the moment the bug is fixed:
 test.fail(true, 'BUG-007: whitespace-only login accepted');
 ```
 
-The login field is converted (`BUG-007`, `BUG-008`); the remaining fields are being converted
-one branch at a time. Every case still captures a screenshot.
+All five registration fields are converted, so cases assert real behaviour instead of only
+capturing a screenshot. The username, first name, last name and password cases check the
+validation message (or its absence) and the Register button state. The confirm-password cases
+check the mismatch message, that a partly filled form keeps its values, the button state and the
+Cancel navigation. Known bugs are pinned with `test.fail(...)`, and every case still captures a
+screenshot.
 
 **Screenshots.** Each registration case captures a screenshot to
 `tests/registration/screenshots/<case-id>.png`. That folder is git-ignored; `tests/screenshots/`
@@ -184,7 +188,7 @@ the same endpoints manually.
 
 ## Bugs found
 
-`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 to BUG-008),
+`BUGS/bug_report.md` documents the defects found while writing these tests (BUG-001 to BUG-017),
 each with steps to reproduce, expected versus actual result, severity, priority and a
 screenshot in `BUGS/Bug_Screenshots/`. The reports cover usability and consistency issues,
 session handling, and missing validation on the registration form.
@@ -203,10 +207,8 @@ attached.
 
 ## Roadmap
 
-Planned work is tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md). Current focus: giving every
-registration case a real assertion (one field per branch) so that a case checks the actual
-error message or button state instead of only capturing a screenshot. Linting, reporting and
-CI work are queued behind it.
+Planned work is tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md). The registration assertions are
+done, one field per branch. Next up: linting and formatting, then reporting and CI on the fork.
 
 ## Working in this repository
 
@@ -214,11 +216,22 @@ CI work are queued behind it.
 In short:
 
 - branch from `main`, one task per branch, keep diffs small
-- push the branch; pull requests are not opened
+- push the branch and open a pull request; the maintainer merges after review
 - no `waitForTimeout`; use web-first assertions and auto-waiting
 - tests must be independent and must be able to fail
 - verify expected results against the real behaviour of the site, not assumptions
 - run `npx playwright test --project=chromium` before pushing
+
+## How this repository is maintained
+
+Work is taken from [`docs/ROADMAP.md`](docs/ROADMAP.md), one item per branch. An AI agent
+(OpenHands) drafts the change and opens a pull request, Codex reviews it, and the maintainer
+merges once the review is clean. After each merge the Chromium suite is re-run and the affected
+flows are repeated by hand. Defects are recorded in `BUGS/bug_report.md`, and a case that pins a
+known bug is marked with `test.fail(...)` so it turns red once the site is fixed.
+
+The full loop, and the tools used at each step, are described in
+[`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ## Notes and limitations
 
